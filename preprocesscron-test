@@ -1,0 +1,4 @@
+# Test cron job - runs every minute for testing
+* * * * * root cd /app && export RCLONE_CONFIG=/run/secrets/tabmon_rclone && echo "$(date): Test cron job executed" >> /var/log/preprocess.log 2>&1
+
+# Empty line required at end of cron file

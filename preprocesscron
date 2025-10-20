@@ -1,0 +1,4 @@
+# Run preprocessing at 6 AM every day
+0 6 * * * root cd /app && export RCLONE_CONFIG=/run/secrets/tabmon_rclone && uv run python preprocess_all.py >> /var/log/preprocess.log 2>&1 && /app/copy_files_to_s3.sh >> /var/log/copy_s3.log 2>&1
+
+# Empty line required at end of cron file

@@ -1,0 +1,3 @@
+RCLONE_CONFIG=/run/secrets/tabmon_rclone
+
+0 6 * * * ( /app/preprocess_all.py && /app/copy_files_to_s3.sh ) > /tmp/log.log 2>&1

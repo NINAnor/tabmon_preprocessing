@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  tabmon-preprocessing:
+    build: .
+    container_name: tabmon-preprocessing-cron
+    environment:
+      # Environment variables for the preprocessing script
+      - PARQUET_FILE_URL=${PARQUET_FILE_URL}
+      - USERNAME=${USERNAME}
+      - PASSWORD=${PASSWORD}
+      - BASE_DIR=${BASE_DIR}
+      - SITE_CSV_URL=${SITE_CSV_URL}
+    secrets:
+      - tabmon_rclone
+    volumes:
+      # for persistent logs
+      - ./logs:/var/log
+    restart: unless-stopped
+    deploy:
+      restart_policy:
+        condition: on-failure
+        max_attempts: 3
+        delay: 60s
+
+secrets:
+  tabmon_rclone:
+    file: /home/benjamin.cretois/.config/rclone/rclone.conf

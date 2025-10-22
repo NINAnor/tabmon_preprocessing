@@ -1,4 +1,8 @@
-# Run preprocessing at 6 AM every day
-0 6 * * * root cd /app && export RCLONE_CONFIG=/run/secrets/tabmon_rclone && uv run python preprocess_all.py >> /var/log/preprocess.log 2>&1 && /app/copy_files_to_s3.sh >> /var/log/copy_s3.log 2>&1
+# Set environment variables for cron
+PATH=/usr/local/bin:/usr/bin:/bin
+SHELL=/bin/bash
+
+# Run preprocessing at 10:30 AM local time (08:30 UTC)
+0 6 * * * root /app/cron-wrapper.sh
 
 # Empty line required at end of cron file

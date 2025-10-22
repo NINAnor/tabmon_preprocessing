@@ -8,7 +8,7 @@ export RCLONE_CONFIG=/run/secrets/tabmon_rclone
 
 # Run the preprocessing
 echo "$(date): Running preprocess_all.py..." | tee -a /var/log/preprocess.log
-cd /app && uv run python preprocess_all.py >> /var/log/preprocess.log 2>&1
+cd /app && /usr/local/bin/uv run python preprocess_all.py >> /var/log/preprocess.log 2>&1
 
 if [ $? -eq 0 ]; then
     echo "$(date): ✅ Preprocessing completed successfully" | tee -a /var/log/preprocess.log

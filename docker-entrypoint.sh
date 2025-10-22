@@ -5,6 +5,16 @@ set -e
 touch /var/log/preprocess.log /var/log/copy_s3.log
 chmod 644 /var/log/preprocess.log /var/log/copy_s3.log
 
+# Write environment variables to a file that cron can source
+cat > /app/.env-cron << EOF
+export PARQUET_FILE_URL="${PARQUET_FILE_URL}"
+export USERNAME="${USERNAME}"
+export PASSWORD="${PASSWORD}"
+export BASE_DIR="${BASE_DIR}"
+export SITE_CSV_URL="${SITE_CSV_URL}"
+export RCLONE_CONFIG="/run/secrets/tabmon_rclone"
+EOF
+
 # Apply the cron job from the cron.d file
 echo "Installing cron job..."
 crontab /etc/cron.d/preprocessing-cron
